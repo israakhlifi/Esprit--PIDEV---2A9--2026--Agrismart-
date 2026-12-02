@@ -46,7 +46,7 @@ Prérequis : **PHP 8+** (extensions `pdo_mysql`, `mbstring`), **MySQL / MariaDB*
 ```bash
 # Front Office (agriculteur)
 cd frontoffice && php -S localhost:8000
-# -> http://localhost:8000/index.php?page=home
+# -> 
 
 # Back Office (administrateur)
 cd backoffice && php -S localhost:8001
