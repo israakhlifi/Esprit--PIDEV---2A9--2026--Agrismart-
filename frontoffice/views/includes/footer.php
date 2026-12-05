@@ -42,3 +42,53 @@
 
 <!-- Retour en haut -->
 <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top" aria-label="Retour en haut"><i class="bi bi-arrow-up"></i></a>
+
+<?php if (isLoggedIn()): ?>
+<!-- Bouton flottant Chatbot -->
+<style>
+    .chatbot-fab {
+        position: fixed;
+        bottom: 90px;
+        right: 28px;
+        z-index: 999;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 6px;
+    }
+    .chatbot-fab-btn {
+        width: 54px;
+        height: 54px;
+        border-radius: 50%;
+        background: #2C7A46;
+        color: #fff;
+        border: none;
+        box-shadow: 0 4px 16px rgba(44,122,70,.35);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        cursor: pointer;
+        transition: transform .2s, background .2s;
+        text-decoration: none;
+    }
+    .chatbot-fab-btn:hover { background: #1a5c32; transform: scale(1.08); color: #fff; }
+    .chatbot-fab-label {
+        background: #fff;
+        color: #2C7A46;
+        font-size: .75rem;
+        font-weight: 600;
+        border-radius: 1rem;
+        padding: 3px 10px;
+        box-shadow: 0 2px 8px rgba(0,0,0,.12);
+        white-space: nowrap;
+        pointer-events: none;
+    }
+</style>
+<div class="chatbot-fab">
+    <span class="chatbot-fab-label">Assistant IA</span>
+    <a href="<?= url('chatbot') ?>" class="chatbot-fab-btn" title="Assistant agricole AgriSmart">
+        <i class="bi bi-robot"></i>
+    </a>
+</div>
+<?php endif; ?>

@@ -13,8 +13,6 @@ require_once __DIR__ . '/../controllers/UserController.php';
 require_once __DIR__ . '/helpers.php';
 require_once __DIR__ . '/controllers/Controller.php';
 
-csrf_guard(); // toute requête POST doit porter un jeton CSRF valide
-
 // clé de page => [Controller, méthode]
 $routes = [
     'home'              => ['HomeController',         'index'],
@@ -39,10 +37,22 @@ $routes = [
     'conseil-form'       => ['ConseilController',    'form'],
     'conseil-delete'     => ['ConseilController',    'delete'],
     'conseil-toggle'     => ['ConseilController',    'toggle'],
+    // Chatbot agricole (Membre 2) — les endpoints reply/reset sont AJAX (JSON), exclus du csrf_guard global
+    'chatbot'            => ['ChatbotController',    'index'],
+    'chatbot-reply'      => ['ChatbotController',    'reply'],
+    'chatbot-reset'      => ['ChatbotController',    'reset'],
     // 'meteo'         => ['MeteoController',        'index'],   // Membre 3
 ];
 
 $page = (string) ($_GET['page'] ?? 'home');
+
+// CSRF guard : toutes les requêtes POST sauf les endpoints AJAX du chatbot
+// (ceux-ci envoient le token dans le corps JSON et le vérifient dans le contrôleur)
+$ajaxRoutes = ['chatbot-reply', 'chatbot-reset'];
+if (!in_array($page, $ajaxRoutes, true)) {
+    csrf_guard();
+}
+
 if (!isset($routes[$page])) {
     http_response_code(404);
     (new Controller404())->index();

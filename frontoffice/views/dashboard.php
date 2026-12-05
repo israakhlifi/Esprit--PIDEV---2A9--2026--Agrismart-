@@ -36,6 +36,30 @@ $currentPage = 'dashboard';
         </div>
     </div>
 
+    <!-- Alerte RDV proches (dans les 48 h) -->
+    <?php if (!empty($rdvUrgents)): ?>
+        <div class="alert alert-warning d-flex align-items-start gap-3 mb-4" role="alert">
+            <i class="bi bi-bell-fill fs-4 mt-1 flex-shrink-0"></i>
+            <div>
+                <strong>Rappel — rendez-vous proche<?= count($rdvUrgents) > 1 ? 's' : '' ?> :</strong>
+                <?php foreach ($rdvUrgents as $ru):
+                    $delai = $ru->getDelaiEnJours(); ?>
+                    <div class="mt-1 small">
+                        <i class="bi bi-calendar-event me-1"></i>
+                        <a href="<?= url('conseils', ['rdv' => $ru->getId()]) ?>" class="fw-semibold text-dark">
+                            <?= e($ru->getSujet()) ?>
+                        </a>
+                        — <?= e($ru->getExpertNom()) ?>,
+                        le <?= e(date('d/m/Y à H\hi', strtotime($ru->getDateHeure()))) ?>
+                        <span class="badge text-bg-danger ms-1">
+                            <?= $delai === 0 ? "aujourd'hui" : ($delai === 1 ? 'demain' : "dans {$delai} j") ?>
+                        </span>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    <?php endif; ?>
+
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h4 class="mb-0">Mes exploitations</h4>
         <a href="<?= url('exploitation-form') ?>" class="btn btn-primary rounded-pill"><i class="bi bi-plus-lg"></i> Ajouter</a>

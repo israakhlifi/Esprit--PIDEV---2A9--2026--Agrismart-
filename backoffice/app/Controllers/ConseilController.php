@@ -82,12 +82,41 @@ class ConseilController extends Controller
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
             redirect('conseils-bo');
         }
-        $id  = (int) ($_POST['id'] ?? 0);
-        $rdv = (int) ($_POST['rdv_id'] ?? 0);
+        $id = (int) ($_POST['id'] ?? 0);
+        // La variable $rdv était inutile ici car l'admin peut supprimer
+        // n'importe quel conseil sans vérifier l'appartenance au RDV.
         $stmt = $this->db->prepare('DELETE FROM conseil WHERE id=:id');
         $stmt->execute(['id' => $id]);
-        flash($stmt->rowCount() > 0 ? 'Conseil supprimé.' : 'Conseil introuvable.',
-              $stmt->rowCount() > 0 ? 'success' : 'danger');
+        flash(
+            $stmt->rowCount() > 0 ? 'Conseil supprimé.' : 'Conseil introuvable.',
+            $stmt->rowCount() > 0 ? 'success' : 'danger'
+        );
         redirect('conseils-bo');
     }
-}
+
+    // ----------------------------------------------------------------
+    // Marquer / démarquer un conseil comme appliqué (POST, admin)
+    // ----------------------------------------------------------------
+    public function toggle(): void
+    {
+        $this->requireAdmin();
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            redirect('conseils-bo');
+        }
+        $id  = (int) ($_POST['id']      ?? 0);
+        $val = !empty($_POST['applique']) ? 1 : 0;
+
+        // Vérification : on s'assure que le conseil existe AVANT d'afficher succès
+        // Sans cette vérification, un id inexistant afficherait "succès" à tort.
+        $stmtCheck = $this->db->prepare('SELECT id FROM conseil WHERE id=:id LIMIT 1');
+        $stmtCheck->execute(['id' => $id]);
+        if (!$stmtCheck->fetch()) {
+            flash('Conseil introuvable.', 'danger');
+            redirect('conseils-bo');
+        }
+
+        $stmt = $this->db->prepare('UPDATE conseil SET applique=:ap WHERE id=:id');
+        $stmt->execute(['ap' => $val, 'id' => $id]);
+        flash($val ? 'Conseil marqué comme appliqué.' : 'Conseil démarqué.');
+        redirect('conseils-bo');
+    }
