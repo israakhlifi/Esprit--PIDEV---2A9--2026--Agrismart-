@@ -30,6 +30,31 @@ $currentPage = 'rendez-vous';
             <a href="<?= url('rendez-vous-form') ?>" class="btn btn-primary rounded-pill px-4">Planifier un rendez-vous</a>
         </div>
     <?php else: ?>
+
+        <?php
+        // Alerte RDV proches (dans les 48 h)
+        $urgents = array_filter($rendezVous, fn($r) => $r->estUrgent());
+        if (!empty($urgents)):
+        ?>
+            <div class="alert alert-warning d-flex align-items-start gap-3 mb-4" role="alert">
+                <i class="bi bi-bell-fill fs-4 mt-1 flex-shrink-0"></i>
+                <div>
+                    <strong>Rappel — rendez-vous proche<?= count($urgents) > 1 ? 's' : '' ?> :</strong>
+                    <?php foreach ($urgents as $ru):
+                        $delai = $ru->getDelaiEnJours(); ?>
+                        <div class="mt-1 small">
+                            <i class="bi bi-calendar-event me-1"></i>
+                            <strong><?= e($ru->getSujet()) ?></strong>
+                            — <?= e($ru->getExpertNom()) ?>,
+                            le <?= e(date('d/m/Y à H\hi', strtotime($ru->getDateHeure()))) ?>
+                            <span class="badge text-bg-danger ms-1">
+                                <?= $delai === 0 ? "aujourd'hui" : ($delai === 1 ? 'demain' : "dans {$delai} j") ?>
+                            </span>
+                        </div>
+                    <?php endforeach; ?>
+                </div>
+            </div>
+        <?php endif; ?>
         <div class="row g-4">
             <?php foreach ($rendezVous as $rdv): ?>
                 <div class="col-12 col-lg-6">

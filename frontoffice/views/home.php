@@ -27,7 +27,7 @@ $currentPage = 'home';
                 <?php endif; ?>
             </div>
             <div class="col-lg-5 text-center">
-                <i class="bi bi-flower2 text-ochre" style="font-size: 9rem;"></i>
+                <img src="img/logo.png" alt="AgriSmart logo" style="max-height:220px;object-fit:contain;">
             </div>
         </div>
     </div>

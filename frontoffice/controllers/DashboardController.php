@@ -1,11 +1,14 @@
 <?php
 require_once __DIR__ . '/ExploitationController.php';
+require_once __DIR__ . '/RendezVousController.php';
 
 class DashboardController extends Controller
 {
     public function index(): void
     {
         $user = $this->requireLogin();
+
+        // Exploitations & parcelles
         $exploitations = (new ExploitationController())->listFor($user->getId());
         $nbParcelles = 0;
         $surface = 0.0;
@@ -13,6 +16,11 @@ class DashboardController extends Controller
             $nbParcelles += count($ex->getParcelles());
             $surface += $ex->calculerSurface();
         }
-        $this->render('dashboard', compact('user', 'exploitations', 'nbParcelles', 'surface'));
+
+        // Alertes RDV proches (dans les 48 h)
+        $rendezVous = (new RendezVousController())->listFor($user->getId());
+        $rdvUrgents = array_filter($rendezVous, fn($rdv) => $rdv->estUrgent());
+
+        $this->render('dashboard', compact('user', 'exploitations', 'nbParcelles', 'surface', 'rdvUrgents'));
     }
 }

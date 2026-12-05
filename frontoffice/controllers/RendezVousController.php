@@ -67,6 +67,14 @@ class RendezVousController extends Controller
                     $errors['date_heure'] = 'La date du rendez-vous ne peut pas être dans le passé.';
                 }
             }
+
+            // Règle métier avancée : annuler un RDV confirmé nécessite une raison dans les notes
+            if ($rdv && $statut === 'annule') {
+                $errAnnulation = $rdv->validerAnnulation($notes);
+                if ($errAnnulation !== '') {
+                    $errors['notes'] = $errAnnulation;
+                }
+            }
             if (mb_strlen($sujet) < 5 || mb_strlen($sujet) > 255) {
                 $errors['sujet'] = 'Le sujet doit contenir entre 5 et 255 caractères.';
             }
