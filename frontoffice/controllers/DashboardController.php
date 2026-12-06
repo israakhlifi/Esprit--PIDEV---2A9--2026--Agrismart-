@@ -17,10 +17,11 @@ class DashboardController extends Controller
             $surface += $ex->calculerSurface();
         }
 
-        // Alertes RDV proches (dans les 48 h)
-        $rendezVous = (new RendezVousController())->listFor($user->getId());
-        $rdvUrgents = array_filter($rendezVous, fn($rdv) => $rdv->estUrgent());
+        // Alertes RDV proches (dans les 48 h) et RDV en retard
+        $rendezVous  = (new RendezVousController())->listFor($user->getId());
+        $rdvUrgents  = array_filter($rendezVous, fn($rdv) => $rdv->estUrgent());
+        $rdvEnRetard = array_filter($rendezVous, fn($rdv) => $rdv->estEnRetard());
 
-        $this->render('dashboard', compact('user', 'exploitations', 'nbParcelles', 'surface', 'rdvUrgents'));
+        $this->render('dashboard', compact('user', 'exploitations', 'nbParcelles', 'surface', 'rdvUrgents', 'rdvEnRetard'));
     }
 }

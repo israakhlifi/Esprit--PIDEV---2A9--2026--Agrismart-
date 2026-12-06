@@ -36,6 +36,27 @@ $currentPage = 'dashboard';
         </div>
     </div>
 
+    <!-- Alerte RDV en retard -->
+    <?php if (!empty($rdvEnRetard)): ?>
+        <div class="alert alert-danger d-flex align-items-start gap-3 mb-4" role="alert">
+            <i class="bi bi-exclamation-triangle-fill fs-4 mt-1 flex-shrink-0"></i>
+            <div>
+                <strong>Rendez-vous en retard<?= count($rdvEnRetard) > 1 ? 's' : '' ?> :</strong>
+                <?php foreach ($rdvEnRetard as $rdv): ?>
+                    <div class="mt-1 small">
+                        <i class="bi bi-calendar-x me-1"></i>
+                        <a href="<?= url('rendez-vous') ?>" class="fw-semibold text-dark">
+                            <?= e($rdv->getSujet()) ?>
+                        </a>
+                        — <?= e($rdv->getExpertNom()) ?>,
+                        le <?= e(date('d/m/Y à H\hi', strtotime($rdv->getDateHeure()))) ?>
+                        <span class="badge text-bg-danger ms-1">En retard</span>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    <?php endif; ?>
+
     <!-- Alerte RDV proches (dans les 48 h) -->
     <?php if (!empty($rdvUrgents)): ?>
         <div class="alert alert-warning d-flex align-items-start gap-3 mb-4" role="alert">
