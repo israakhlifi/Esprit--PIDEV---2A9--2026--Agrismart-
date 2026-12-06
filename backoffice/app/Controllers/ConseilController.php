@@ -120,3 +120,4 @@ class ConseilController extends Controller
         flash($val ? 'Conseil marqué comme appliqué.' : 'Conseil démarqué.');
         redirect('conseils-bo');
     }
+}
