@@ -1,5 +1,5 @@
 /* AgriSmart Back Office : mise en page type "dashboard" + charte graphique */
-:root { --as-leaf: #2C7A46; --as-forest: #17352A; --as-ochre: #E3A72F; --as-sand: #F4F1E8; --sidebar-w: 260px;
+:root { --as-leaf: #2C7A46; --as-forest: #1a4731; --as-ochre: #E3A72F; --as-sand: #F4F1E8; --sidebar-w: 260px;
         --bs-primary: #2C7A46; --bs-primary-rgb: 44, 122, 70; --bs-link-color: #2C7A46; --bs-link-hover-color: #17352A;
         --bs-body-font-family: 'Poppins', system-ui, sans-serif; }
 body { background: var(--as-sand); }

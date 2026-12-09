@@ -44,6 +44,9 @@
                 </form>
 
                 <div class="mt-3">
+                    <a href="<?= url('rdv-edit', ['id' => $rdv->getId()]) ?>" class="btn btn-primary btn-sm rounded-pill mb-2">
+                        <i class="bi bi-pencil me-1"></i>Modifier ce rendez-vous
+                    </a><br>
                     <a href="<?= url('rendez-vous-bo') ?>" class="btn btn-link btn-sm ps-0">← Retour à la liste</a>
                 </div>
             </div>

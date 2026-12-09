@@ -22,6 +22,22 @@ class UserController
     {
         $this->db = Database::getConnexion();
         $this->config = require __DIR__ . '/../config/config.php';
+        $this->ensureTablesExist();
+    }
+
+    /** Crée les tables manquantes si elles n'existent pas encore (évite les erreurs au premier lancement). */
+    private function ensureTablesExist(): void
+    {
+        $this->db->exec('
+            CREATE TABLE IF NOT EXISTS tentative_connexion (
+                id         INT AUTO_INCREMENT PRIMARY KEY,
+                email      VARCHAR(150) NOT NULL,
+                ip         VARCHAR(45)  NOT NULL,
+                created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+                INDEX idx_email (email),
+                INDEX idx_ip   (ip)
+            ) ENGINE=InnoDB
+        ');
     }
 
     // ==============================================================

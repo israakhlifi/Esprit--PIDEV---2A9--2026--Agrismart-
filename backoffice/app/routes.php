@@ -21,10 +21,12 @@ return [
     // --- Membre 2 : Rendez-vous et Conseils ---
     'rendez-vous-bo'     => ['RendezVousController', 'index'],
     'rdv-show'           => ['RendezVousController', 'show'],
+    'rdv-edit'           => ['RendezVousController', 'edit'],
     'rdv-statut'         => ['RendezVousController', 'statut'],
     'rdv-delete'         => ['RendezVousController', 'delete'],
     'conseils-bo'        => ['ConseilController',    'index'],
     'conseil-delete-bo'  => ['ConseilController',    'delete'],
+    'conseil-toggle-bo'  => ['ConseilController',    'toggle'],
 
     // --- Membre 3 : suivi agricole ---
     // 'cultures'        => ['CulturesController',      'index'],

@@ -16,8 +16,9 @@ $menu = [
     <!-- ======== sidebar-nav start =========== -->
     <aside class="sidebar-nav-wrapper">
         <div class="navbar-logo">
-            <a href="<?= url('dashboard') ?>" class="text-white text-decoration-none fs-4 fw-bold">
-                <i class="bi bi-flower2 text-warning"></i> Agri<span class="text-warning">Smart</span>
+            <a href="<?= url('dashboard') ?>" class="text-white text-decoration-none d-flex align-items-center gap-2">
+                <img src="app/Views/assets/img/logo.png" alt="AgriSmart logo" height="48" style="object-fit:contain; mix-blend-mode:screen;">
+                <span style="font-size:1.5rem;font-weight:700;line-height:1;align-self:center;"><span style="color:#6abf7a">Agri</span><span style="color:#e8e8e8">Smart</span></span>
             </a>
         </div>
         <nav class="sidebar-nav">

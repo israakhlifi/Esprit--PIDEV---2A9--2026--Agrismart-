@@ -67,6 +67,14 @@ class RendezVousController extends Controller
                     $errors['date_heure'] = 'La date du rendez-vous ne peut pas être dans le passé.';
                 }
             }
+
+            // Règle métier avancée : annuler un RDV confirmé nécessite une raison dans les notes
+            if ($rdv && $statut === 'annule') {
+                $errAnnulation = $rdv->validerAnnulation($notes);
+                if ($errAnnulation !== '') {
+                    $errors['notes'] = $errAnnulation;
+                }
+            }
             if (mb_strlen($sujet) < 5 || mb_strlen($sujet) > 255) {
                 $errors['sujet'] = 'Le sujet doit contenir entre 5 et 255 caractères.';
             }
@@ -78,6 +86,33 @@ class RendezVousController extends Controller
             }
             if (mb_strlen($notes) > 1000) {
                 $errors['notes'] = 'Les notes ne peuvent pas dépasser 1 000 caractères.';
+            }
+
+            if (!$errors) {
+                $dtNormalisee = $this->normaliserDateHeure($dateHeure);
+
+                // ---- Règle métier : pas deux RDV à la même date/heure ----
+                // Ligne A : on cherche si un RDV existe déjà pour cet agriculteur
+                //           à la même date et heure exactes.
+                // Ligne B : si c'est une modification (?id=N), on exclut le RDV
+                //           en cours pour ne pas se bloquer soi-même.
+                // Ligne C : PDO prépare la requête → aucune injection SQL possible.
+                $sqlDoublon = 'SELECT COUNT(*) FROM rendez_vous
+                               WHERE agriculteur_id = :a
+                               AND date_heure = :dh';
+                $paramsDoublon = ['a' => $user->getId(), 'dh' => $dtNormalisee];
+                if ($id) {
+                    // Ligne D : on exclut le RDV qu'on est en train de modifier
+                    $sqlDoublon .= ' AND id != :id';
+                    $paramsDoublon['id'] = $id;
+                }
+                $stmtDoublon = $this->db->prepare($sqlDoublon);
+                $stmtDoublon->execute($paramsDoublon);
+                // Ligne E : fetchColumn() retourne le COUNT(*) → 0 = pas de doublon
+                if ((int) $stmtDoublon->fetchColumn() > 0) {
+                    // Ligne F : on affiche une erreur claire sur le champ date_heure
+                    $errors['date_heure'] = 'Vous avez déjà un rendez-vous prévu à cette date et heure. Choisissez un autre créneau.';
+                }
             }
 
             if (!$errors) {
