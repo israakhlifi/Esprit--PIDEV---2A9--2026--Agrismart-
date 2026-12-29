@@ -21,7 +21,7 @@ class MeteoAdminController extends Controller
         }
         if ($wanted && $selected === null) {
             flash('Exploitation introuvable.', 'danger');
-            redirect('meteo');
+            redirect('meteo-bo');
         }
 
         $meteo = null; $place = null; $error = null; $alerts = []; $advice = [];
@@ -39,6 +39,6 @@ class MeteoAdminController extends Controller
                 $error = "Le service météo est momentanément indisponible. Réessayez dans quelques instants.";
             }
         }
-        $this->render('meteo', compact('exploitations', 'selected', 'place', 'meteo', 'alerts', 'advice', 'error'), 'Météo', 'meteo');
+        $this->render('meteo-bo', compact('exploitations', 'selected', 'place', 'meteo', 'alerts', 'advice', 'error'), 'Météo', 'meteo-bo');
     }
 }

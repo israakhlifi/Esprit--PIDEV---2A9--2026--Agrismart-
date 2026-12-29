@@ -5,12 +5,12 @@
  */
 
 // Chargement des dépendances du module communauté
-require_once __DIR__ . '/../../../../frontoffice/communaute/helpers_communaute.php';
-require_once __DIR__ . '/../../../../frontoffice/communaute/Controller/PublicationController.php';
-require_once __DIR__ . '/../../../../frontoffice/communaute/Controller/CategorieController.php';
-require_once __DIR__ . '/../../../../frontoffice/communaute/Controller/SignalementController.php';
-require_once __DIR__ . '/../../../../frontoffice/communaute/Model/Publication.php';
-require_once __DIR__ . '/../../../../frontoffice/communaute/Model/Categorie.php';
+require_once __DIR__ . '/../../../frontoffice/communaute/helpers_communaute.php';
+require_once __DIR__ . '/../../../frontoffice/communaute/Controller/PublicationController.php';
+require_once __DIR__ . '/../../../frontoffice/communaute/Controller/CategorieController.php';
+require_once __DIR__ . '/../../../frontoffice/communaute/Controller/SignalementController.php';
+require_once __DIR__ . '/../../../frontoffice/communaute/Model/Publication.php';
+require_once __DIR__ . '/../../../frontoffice/communaute/Model/Categorie.php';
 
 class CommunauteAdminController extends Controller
 {

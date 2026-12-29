@@ -1,4 +1,4 @@
-<?php /* includes/navbar.php : barre de navigation complète (tous modules intégrés).
+<?php /* includes/navbar.php : barre de navigation complète.
          Variable attendue : $currentPage */
 $currentPage = $currentPage ?? '';
 $flash = flash();
@@ -20,38 +20,29 @@ $flash = flash();
 
                 <!-- Dropdown Mon exploitation -->
                 <div class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle<?= in_array($currentPage, ['exploitations','parcelles','cultures','interventions'], true) ? ' active' : '' ?>"
+                    <a class="nav-link dropdown-toggle<?= in_array($currentPage, ['exploitations','cultures'], true) ? ' active' : '' ?>"
                        href="#" role="button" data-bs-toggle="dropdown">
                         Mon exploitation
                     </a>
                     <ul class="dropdown-menu">
                         <li><a class="dropdown-item<?= navActive('exploitations', $currentPage) ?>" href="<?= url('exploitations') ?>">
-                            <i class="bi bi-house-door me-2"></i>Exploitations</a></li>
-                        <li><a class="dropdown-item<?= navActive('parcelles', $currentPage) ?>" href="<?= url('parcelles') ?>">
-                            <i class="bi bi-grid-3x3-gap me-2"></i>Parcelles</a></li>
-                        <li><hr class="dropdown-divider"></li>
+                            <i class="bi bi-house-door me-2"></i>Mes exploitations</a></li>
                         <li><a class="dropdown-item<?= navActive('cultures', $currentPage) ?>" href="<?= url('cultures') ?>">
-                            <i class="bi bi-flower2 me-2"></i>Mes cultures</a></li>
-                        <li><a class="dropdown-item<?= navActive('interventions', $currentPage) ?>" href="<?= url('cultures') ?>">
-                            <i class="bi bi-tools me-2"></i>Interventions</a></li>
+                            <i class="bi bi-flower2 me-2"></i>Mes cultures &amp; interventions</a></li>
                     </ul>
                 </div>
 
                 <!-- Dropdown Services -->
                 <div class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle<?= in_array($currentPage, ['rendez-vous','conseils','meteo','chatbot'], true) ? ' active' : '' ?>"
+                    <a class="nav-link dropdown-toggle<?= in_array($currentPage, ['rendez-vous','meteo'], true) ? ' active' : '' ?>"
                        href="#" role="button" data-bs-toggle="dropdown">
                         Services
                     </a>
                     <ul class="dropdown-menu">
                         <li><a class="dropdown-item<?= navActive('rendez-vous', $currentPage) ?>" href="<?= url('rendez-vous') ?>">
                             <i class="bi bi-calendar-check me-2"></i>Rendez-vous</a></li>
-                        <li><a class="dropdown-item<?= navActive('conseils', $currentPage) ?>" href="<?= url('conseils') ?>">
-                            <i class="bi bi-lightbulb me-2"></i>Conseils experts</a></li>
                         <li><a class="dropdown-item<?= navActive('meteo', $currentPage) ?>" href="<?= url('meteo') ?>">
                             <i class="bi bi-cloud-sun me-2"></i>Météo</a></li>
-                        <li><a class="dropdown-item<?= navActive('chatbot', $currentPage) ?>" href="<?= url('chatbot') ?>">
-                            <i class="bi bi-robot me-2"></i>Assistant IA</a></li>
                     </ul>
                 </div>
 

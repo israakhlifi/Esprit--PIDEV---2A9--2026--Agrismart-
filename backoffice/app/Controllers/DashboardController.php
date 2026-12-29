@@ -48,9 +48,32 @@ class DashboardController extends Controller
         );
         $topExperts = $stmtExperts->fetchAll();
 
+        // --- Statistiques communauté ---
+        $communauteStats = [
+            'publications_total'     => (int) $db->query("SELECT COUNT(*) FROM publication")->fetchColumn(),
+            'publications_publiees'  => (int) $db->query("SELECT COUNT(*) FROM publication WHERE statut='publiee'")->fetchColumn(),
+            'publications_attente'   => (int) $db->query("SELECT COUNT(*) FROM publication WHERE statut='en_attente'")->fetchColumn(),
+            'publications_refusees'  => (int) $db->query("SELECT COUNT(*) FROM publication WHERE statut='refusee'")->fetchColumn(),
+            'verifiees'              => (int) $db->query("SELECT COUNT(*) FROM publication WHERE verifiee=1")->fetchColumn(),
+            'commentaires'           => (int) $db->query("SELECT COUNT(*) FROM commentaire")->fetchColumn(),
+            'signalements_attente'   => (int) $db->query("SELECT COUNT(*) FROM signalement WHERE statut='en_attente'")->fetchColumn(),
+            'categories'             => (int) $db->query("SELECT COUNT(*) FROM categorie")->fetchColumn(),
+        ];
+
+        // Suivi agricole
+        $suiviStats = [
+            'cultures'       => (int) $db->query("SELECT COUNT(*) FROM culture")->fetchColumn(),
+            'en_cours'       => (int) $db->query("SELECT COUNT(*) FROM culture WHERE statut='en_cours'")->fetchColumn(),
+            'interventions'  => (int) $db->query("SELECT COUNT(*) FROM intervention")->fetchColumn(),
+        ];
+
         $recent   = users()->recent(5);
         $byRegion = users()->countByRegion();
 
-        $this->render('dashboard', compact('stats', 'recent', 'byRegion', 'rdvStats', 'rdvParMois', 'topExperts'), 'Tableau de bord', 'dashboard');
+        $this->render('dashboard', compact(
+            'stats', 'recent', 'byRegion',
+            'rdvStats', 'rdvParMois', 'topExperts',
+            'communauteStats', 'suiviStats'
+        ), 'Tableau de bord', 'dashboard');
     }
 }
