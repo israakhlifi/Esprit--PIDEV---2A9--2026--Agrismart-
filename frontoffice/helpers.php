@@ -1,5 +1,26 @@
 <?php
-/** Helpers propres au Front Office (e(), url(), redirect(), flash() sont dans ../core/helpers.php). */
+/**
+ * Helpers propres au Front Office (e(), url(), redirect(), flash() sont dans ../core/helpers.php).
+ * Intégration complète : Israa + Beya (Cultures/Météo) + Communauté.
+ */
+
+/*
+ * Chemins de base vers les assets du Front Office.
+ * Utilisés dans head.php et les vues pour construire les URLs d'images et CSS.
+ */
+if (!defined('BASE_CSS')) {
+    define('BASE_CSS', 'css/');
+}
+if (!defined('BASE_IMG')) {
+    define('BASE_IMG', 'img/');
+}
+// Dossier uploads des publications communauté (relatif à la racine Web de ce module)
+if (!defined('COMMUNAUTE_UPLOADS_URL')) {
+    define('COMMUNAUTE_UPLOADS_URL', 'communaute/uploads/publications/');
+}
+if (!defined('COMMUNAUTE_UPLOADS_DIR')) {
+    define('COMMUNAUTE_UPLOADS_DIR', __DIR__ . '/communaute/uploads/publications/');
+}
 
 /** Contrôleur utilisateurs partagé (une seule instance par requête). */
 function users(): UserController

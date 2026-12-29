@@ -36,6 +36,79 @@ $currentPage = 'dashboard';
         </div>
     </div>
 
+    <!-- Alerte RDV en retard -->
+    <?php if (!empty($rdvEnRetard)): ?>
+        <div class="alert alert-danger d-flex align-items-start gap-3 mb-4" role="alert">
+            <i class="bi bi-exclamation-triangle-fill fs-4 mt-1 flex-shrink-0"></i>
+            <div>
+                <strong>Rendez-vous en retard<?= count($rdvEnRetard) > 1 ? 's' : '' ?> :</strong>
+                <?php foreach ($rdvEnRetard as $rdv): ?>
+                    <div class="mt-1 small">
+                        <i class="bi bi-calendar-x me-1"></i>
+                        <a href="<?= url('rendez-vous') ?>" class="fw-semibold text-dark">
+                            <?= e($rdv->getSujet()) ?>
+                        </a>
+                        — <?= e($rdv->getExpertNom()) ?>,
+                        le <?= e(date('d/m/Y à H\hi', strtotime($rdv->getDateHeure()))) ?>
+                        <span class="badge text-bg-danger ms-1">En retard</span>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    <?php endif; ?>
+
+    <!-- Alerte RDV proches (dans les 48 h) -->
+    <?php if (!empty($rdvUrgents)): ?>
+        <div class="alert alert-warning d-flex align-items-start gap-3 mb-4" role="alert">
+            <i class="bi bi-bell-fill fs-4 mt-1 flex-shrink-0"></i>
+            <div>
+                <strong>Rappel — rendez-vous proche<?= count($rdvUrgents) > 1 ? 's' : '' ?> :</strong>
+                <?php foreach ($rdvUrgents as $ru):
+                    $delai = $ru->getDelaiEnJours(); ?>
+                    <div class="mt-1 small">
+                        <i class="bi bi-calendar-event me-1"></i>
+                        <a href="<?= url('conseils', ['rdv' => $ru->getId()]) ?>" class="fw-semibold text-dark">
+                            <?= e($ru->getSujet()) ?>
+                        </a>
+                        — <?= e($ru->getExpertNom()) ?>,
+                        le <?= e(date('d/m/Y à H\hi', strtotime($ru->getDateHeure()))) ?>
+                        <span class="badge text-bg-danger ms-1">
+                            <?= $delai === 0 ? "aujourd'hui" : ($delai === 1 ? 'demain' : "dans {$delai} j") ?>
+                        </span>
+                    </div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    <?php endif; ?>
+
+    <!-- Accès rapide aux modules -->
+    <div class="row g-3 mb-5">
+        <div class="col-6 col-md-3">
+            <a href="<?= url('cultures') ?>" class="card p-3 text-center text-decoration-none h-100 border-0 shadow-sm">
+                <i class="bi bi-flower2 fs-2 text-primary mb-2 d-block"></i>
+                <span class="fw-semibold">Mes cultures</span>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a href="<?= url('meteo') ?>" class="card p-3 text-center text-decoration-none h-100 border-0 shadow-sm">
+                <i class="bi bi-cloud-sun fs-2 text-warning mb-2 d-block"></i>
+                <span class="fw-semibold">Météo</span>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a href="<?= url('rendez-vous') ?>" class="card p-3 text-center text-decoration-none h-100 border-0 shadow-sm">
+                <i class="bi bi-calendar-check fs-2 text-success mb-2 d-block"></i>
+                <span class="fw-semibold">Rendez-vous</span>
+            </a>
+        </div>
+        <div class="col-6 col-md-3">
+            <a href="<?= url('communaute') ?>" class="card p-3 text-center text-decoration-none h-100 border-0 shadow-sm">
+                <i class="bi bi-people fs-2 text-danger mb-2 d-block"></i>
+                <span class="fw-semibold">Communauté</span>
+            </a>
+        </div>
+    </div>
+
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h4 class="mb-0">Mes exploitations</h4>
         <a href="<?= url('exploitation-form') ?>" class="btn btn-primary rounded-pill"><i class="bi bi-plus-lg"></i> Ajouter</a>

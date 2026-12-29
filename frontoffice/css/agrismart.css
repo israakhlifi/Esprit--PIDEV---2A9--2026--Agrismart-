@@ -49,3 +49,7 @@ h1, h2, h3, h4, h5, h6 { font-weight: 700; }
 .back-to-top { position: fixed; display: none; right: 30px; bottom: 30px; z-index: 99; border-radius: 50%; }
 #spinner { opacity: 0; visibility: hidden; transition: opacity .4s ease-out, visibility 0s linear .4s; z-index: 99999; }
 #spinner.show { transition: opacity .4s ease-out, visibility 0s linear 0s; visibility: visible; opacity: 1; }
+
+/* Communauté : cartes publications */
+.hover-lift { transition: transform .18s, box-shadow .18s; }
+.hover-lift:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(23,53,42,.14) !important; }

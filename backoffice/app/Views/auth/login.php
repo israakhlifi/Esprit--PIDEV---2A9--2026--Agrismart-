@@ -4,7 +4,10 @@ require_once __DIR__ . '/../partials/head.php';
 ?>
 <main class="d-flex align-items-center justify-content-center" style="min-height:100vh; background:#F4F1E8;">
     <div class="card p-4 p-md-5" style="width:100%; max-width:440px;">
-        <h2 class="text-primary text-center mb-1"><i class="bi bi-flower2 text-warning"></i> Agri<span class="text-dark">Smart</span></h2>
+        <div class="text-center mb-1">
+            <img src="app/Views/assets/img/logo.png" alt="AgriSmart logo" height="60">
+        </div>
+        <h2 class="text-center mb-1 fw-bold"><span style="color:#2C7A46">Agri</span><span style="color:#1a1a1a">Smart</span></h2>
         <p class="text-center text-muted mb-4">Back Office · Accès administrateur</p>
 
         <?php if ($f = flash()): ?>

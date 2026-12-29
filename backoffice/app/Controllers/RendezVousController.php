@@ -92,6 +92,106 @@ class RendezVousController extends Controller
     }
 
     // ----------------------------------------------------------------
+    // Formulaire de modification d'un rendez-vous (GET affiche, POST enregistre)
+    // ----------------------------------------------------------------
+    public function edit(): void
+    {
+        // Ligne 1 : seul un admin peut accéder à cette méthode
+        $this->requireAdmin();
+
+        // Ligne 2 : on récupère l'id depuis l'URL (?id=N), 0 si absent
+        $id = (int) ($_GET['id'] ?? $_POST['id'] ?? 0);
+
+        // Ligne 3 : on charge le RDV depuis la base, null si inexistant
+        $rdv = $this->findById($id);
+
+        // Ligne 4 : si le RDV n'existe pas → message d'erreur + retour liste
+        if (!$rdv) {
+            flash('Rendez-vous introuvable.', 'danger');
+            redirect('rendez-vous-bo');
+        }
+
+        // Ligne 5 : tableau vide au départ, rempli si validation échoue
+        $errors = [];
+
+        // Ligne 6 : on traite le formulaire seulement si c'est un POST
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+
+            // Ligne 7 : on nettoie chaque champ reçu du formulaire
+            $expertNom = trim((string) ($_POST['expert_nom'] ?? ''));
+            $dateHeure = trim((string) ($_POST['date_heure'] ?? ''));
+            $sujet     = trim((string) ($_POST['sujet']      ?? ''));
+            $lieu      = trim((string) ($_POST['lieu']       ?? ''));
+            $statut    = (string) ($_POST['statut'] ?? 'en_attente');
+            $notes     = trim((string) ($_POST['notes']      ?? ''));
+
+            // Ligne 8 : validation du nom de l'expert (2 à 100 caractères)
+            if (mb_strlen($expertNom) < 2 || mb_strlen($expertNom) > 100) {
+                $errors['expert_nom'] = 'Le nom de l\'expert doit contenir entre 2 et 100 caractères.';
+            }
+
+            // Ligne 9 : validation de la date — on vérifie qu'elle est parseable
+            $dtNormalisee = str_replace('T', ' ', $dateHeure);
+            if (!$dtNormalisee || !strtotime($dtNormalisee)) {
+                $errors['date_heure'] = 'Date et heure obligatoires.';
+            }
+
+            // Ligne 10 : validation du sujet (5 à 255 caractères)
+            if (mb_strlen($sujet) < 5 || mb_strlen($sujet) > 255) {
+                $errors['sujet'] = 'Le sujet doit contenir entre 5 et 255 caractères.';
+            }
+
+            // Ligne 11 : validation du lieu (optionnel, max 150 caractères)
+            if (mb_strlen($lieu) > 150) {
+                $errors['lieu'] = 'Le lieu ne peut pas dépasser 150 caractères.';
+            }
+
+            // Ligne 12 : validation du statut — doit être dans la liste autorisée
+            if (!in_array($statut, RendezVous::STATUTS, true)) {
+                $errors['statut'] = 'Statut invalide.';
+            }
+
+            // Ligne 13 : validation des notes (optionnel, max 1000 caractères)
+            if (mb_strlen($notes) > 1000) {
+                $errors['notes'] = 'Les notes ne peuvent pas dépasser 1 000 caractères.';
+            }
+
+            // Ligne 14 : si aucune erreur → on exécute l'UPDATE avec PDO préparé
+            if (!$errors) {
+                // Ligne 15 : requête UPDATE — on met à jour UNIQUEMENT le RDV avec cet id
+                // Les paramètres nommés (:en, :dh...) empêchent toute injection SQL
+                $stmt = $this->db->prepare(
+                    'UPDATE rendez_vous
+                     SET expert_nom=:en, date_heure=:dh, sujet=:su,
+                         lieu=:li, statut=:st, notes=:no
+                     WHERE id=:id'
+                );
+                $stmt->execute([
+                    'en' => $expertNom,
+                    'dh' => $dtNormalisee,
+                    'su' => $sujet,
+                    'li' => $lieu,
+                    'st' => $statut,
+                    'no' => $notes,
+                    'id' => $id,
+                ]);
+
+                // Ligne 16 : message de succès stocké en session (affiché après redirect)
+                flash('Rendez-vous modifié avec succès.');
+
+                // Ligne 17 : redirection vers la fiche détail du RDV modifié
+                redirect('rdv-show', ['id' => $id]);
+            }
+        }
+
+        // Ligne 18 : on passe les statuts possibles à la vue pour le <select>
+        $statuts = RendezVous::STATUTS;
+
+        // Ligne 19 : on affiche le formulaire (avec erreurs si POST invalide)
+        $this->render('rendez-vous-edit', compact('rdv', 'errors', 'statuts'), 'Modifier rendez-vous', 'rendez-vous');
+    }
+
+    // ----------------------------------------------------------------
     // Changement de statut rapide (POST, admin)
     // ----------------------------------------------------------------
     public function statut(): void

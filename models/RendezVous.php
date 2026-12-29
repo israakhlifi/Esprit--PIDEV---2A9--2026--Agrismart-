@@ -87,6 +87,86 @@ class RendezVous
         return self::STATUTS_BADGE[$this->statut] ?? 'text-bg-secondary';
     }
 
+    // --- Règles métier avancées ---
+
+    /**
+     * Un RDV confirmé est « en retard » si sa date est passée depuis plus de 24 h
+     * et qu'il n'est pas encore terminé ni annulé.
+     */
+    public function estEnRetard(): bool
+    {
+        if (in_array($this->statut, ['termine', 'annule'], true)) {
+            return false;
+        }
+        return $this->dateHeure !== '' && strtotime($this->dateHeure) < (time() - 86400);
+    }
+
+    /**
+     * Nombre de jours entre aujourd'hui et la date du RDV (négatif si passé).
+     */
+    public function getDelaiEnJours(): int
+    {
+        if ($this->dateHeure === '') {
+            return 0;
+        }
+        return (int) ceil((strtotime($this->dateHeure) - time()) / 86400);
+    }
+
+    /**
+     * Vrai si au moins un conseil attaché n'est pas encore appliqué.
+     * Exige que les conseils soient chargés (attachConseils).
+     */
+    public function aConseilsNonAppliques(): bool
+    {
+        foreach ($this->conseils as $c) {
+            if (!$c->isApplique()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    /**
+     * Taux d'application des conseils en pourcentage (0–100).
+     * Retourne 0 si aucun conseil.
+     */
+    public function getTauxApplication(): int
+    {
+        if (!$this->conseils) {
+            return 0;
+        }
+        $appliques = count(array_filter($this->conseils, fn(Conseil $c) => $c->isApplique()));
+        return (int) round($appliques / count($this->conseils) * 100);
+    }
+
+    /**
+     * Un RDV confirmé peut être annulé par l'agriculteur uniquement
+     * s'il fournit une raison (notes non vides). Retourne un message d'erreur ou ''.
+     */
+    public function validerAnnulation(string $notes): string
+    {
+        if ($this->statut !== 'confirme') {
+            return '';  // seul un RDV confirmé a cette contrainte
+        }
+        if (mb_strlen(trim($notes)) < 10) {
+            return 'Pour annuler un rendez-vous confirmé, vous devez indiquer une raison (au moins 10 caractères dans les notes).';
+        }
+        return '';
+    }
+
+    /**
+     * Un RDV en_attente ou confirmé dont la date est dans moins de 48 h
+     * est considéré « urgent » (affichage d'une alerte).
+     */
+    public function estUrgent(): bool
+    {
+        if (in_array($this->statut, ['termine', 'annule'], true)) {
+            return false;
+        }
+        $delai = $this->getDelaiEnJours();
+        return $delai >= 0 && $delai <= 2;
+    }
+
     // --- Fabrique ---
     public static function fromArray(array $r): self
     {

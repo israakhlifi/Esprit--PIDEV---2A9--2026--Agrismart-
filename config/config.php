@@ -13,7 +13,7 @@ $config = [
         'pass'    => '',
         'charset' => 'utf8mb4',
     ],
-    'debug'            => true,    // true = affiche le détail des erreurs SQL (développement uniquement)
+    'debug'            => false,   // true = affiche le détail des erreurs SQL (développement uniquement)
     'session_lifetime' => 1800,    // expiration après 30 minutes d'inactivité
     'max_login_tries'  => 5,       // tentatives de connexion échouées avant blocage temporaire
     'lockout_minutes'  => 5,
